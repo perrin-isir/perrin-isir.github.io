@@ -4,17 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Mis vacaciones</title>
-
-  <!-- Evitar la indexación en buscadores -->
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow">
 
+  <title>Mis vacaciones</title>
+
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -26,84 +22,189 @@
     header {
       background: #647d68;
       color: white;
-      padding: 38px 20px;
+      padding: 32px 18px;
       text-align: center;
     }
 
     header h1 {
       margin: 0;
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 500;
     }
 
     header p {
-      margin: 10px 0 0;
-      opacity: 0.9;
+      margin: 9px 0 0;
+      opacity: .9;
     }
 
     main {
-      max-width: 760px;
-      margin: 35px auto;
-      padding: 0 18px;
+      max-width: 850px;
+      margin: 28px auto;
+      padding: 0 16px;
     }
 
     .card {
       background: white;
-      padding: 25px;
+      padding: 23px;
       border-radius: 14px;
-      margin-bottom: 20px;
-      box-shadow: 0 3px 14px rgba(0,0,0,0.04);
+      margin-bottom: 18px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.04);
     }
 
     h2 {
-      font-size: 19px;
-      font-weight: 600;
-      margin-top: 0;
+      margin: 0 0 18px;
       color: #526d57;
+      font-size: 19px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: #f1f5ef;
+      border-radius: 11px;
+      padding: 17px 10px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 27px;
+      color: #526d57;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: #687267;
     }
 
     .info {
       display: flex;
       justify-content: space-between;
-      padding: 12px 0;
+      gap: 12px;
+      padding: 11px 0;
       border-bottom: 1px solid #eeeeea;
-      gap: 15px;
     }
 
-    .info:last-child {
-      border-bottom: none;
-    }
+    .info:last-child { border-bottom: none; }
 
     .info span:last-child {
       font-weight: 600;
       text-align: right;
     }
 
-    .button {
-      display: block;
-      text-align: center;
-      background: #647d68;
-      color: white;
-      padding: 17px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: bold;
-      margin-top: 20px;
-      transition: background 0.2s;
-    }
-
-    .button:hover {
-      background: #4c6551;
-    }
-
     .notice {
       background: #f1f5ef;
       border-radius: 9px;
-      padding: 15px;
+      padding: 14px;
       font-size: 14px;
       line-height: 1.6;
+      margin-top: 15px;
     }
+
+    .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 8px;
+      background: #647d68;
+      color: white;
+      padding: 12px 17px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    .button:hover { background: #4c6551; }
+
+    .button.secondary {
+      background: #e9eee7;
+      color: #526d57;
+    }
+
+    .button.danger { background: #a45e55; }
+
+    .button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    label {
+      display: block;
+      margin: 13px 0 6px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #526d57;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #dce2d9;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+      color: #30382f;
+    }
+
+    textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    .vacation, .history-item {
+      border-bottom: 1px solid #eeeeea;
+      padding: 14px 0;
+    }
+
+    .vacation:last-child, .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .vacation-title {
+      font-weight: bold;
+      color: #526d57;
+      margin-bottom: 5px;
+    }
+
+    .muted {
+      color: #858d82;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .admin-panel {
+      display: none;
+      border-top: 1px solid #e8ece6;
+      margin-top: 18px;
+      padding-top: 18px;
+    }
+
+    .admin-panel.visible { display: block; }
+
+    .admin-label {
+      display: inline-block;
+      color: #526d57;
+      background: #edf3eb;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .status {
+      font-size: 14px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .error { color: #a0443c; }
+    .success { color: #527b58; }
 
     footer {
       text-align: center;
@@ -112,14 +213,13 @@
       padding: 25px;
     }
 
-    @media (max-width: 480px) {
-      header h1 {
-        font-size: 25px;
-      }
-
-      .card {
-        padding: 20px;
-      }
+    @media (max-width: 520px) {
+      header h1 { font-size: 25px; }
+      .card { padding: 18px; }
+      .dashboard { gap: 7px; }
+      .stat { padding: 14px 5px; }
+      .stat strong { font-size: 23px; }
+      .stat span { font-size: 11px; }
     }
   </style>
 </head>
@@ -134,28 +234,47 @@
 <main>
 
   <section class="card">
+    <h2>Resumen de vacaciones</h2>
+
+    <div class="dashboard">
+      <div class="stat">
+        <strong id="acquired">—</strong>
+        <span>Días adquiridos</span>
+      </div>
+      <div class="stat">
+        <strong id="taken">—</strong>
+        <span>Días disfrutados</span>
+      </div>
+      <div class="stat">
+        <strong id="balance">—</strong>
+        <span>Días restantes</span>
+      </div>
+    </div>
+
+    <div id="lastUpdate" class="muted" style="margin-top:14px">
+      Cargando información...
+    </div>
+  </section>
+
+  <section class="card">
     <h2>Información del contrato</h2>
 
     <div class="info">
       <span>Fecha de inicio</span>
       <span>01/09/2026</span>
     </div>
-
     <div class="info">
       <span>Tipo de mensualización</span>
       <span>52 semanas</span>
     </div>
-
     <div class="info">
       <span>Lunes</span>
       <span>14:00 – 19:00</span>
     </div>
-
     <div class="info">
       <span>Martes</span>
       <span>14:00 – 19:00</span>
     </div>
-
     <div class="info">
       <span>Miércoles</span>
       <span>08:30 – 18:30</span>
@@ -163,44 +282,481 @@
   </section>
 
   <section class="card">
-    <h2>Gestión de vacaciones</h2>
-
-    <p>
-      Aquí podemos consultar y actualizar conjuntamente
-      los períodos de vacaciones.
-    </p>
-
-    <div class="notice">
-      Los cambios realizados en el documento compartido
-      quedan guardados automáticamente.
-      Ambos usuarios pueden consultar las últimas
-      modificaciones.
+    <h2>Períodos de vacaciones</h2>
+    <div id="vacations">
+      Cargando vacaciones...
     </div>
-
-    <a
-      class="button"
-      href="https://docs.google.com/spreadsheets/d/1MI1qjWsNoo5HYKnuOtvhgE904Nw9iuZHnN_r9fX39C8/edit?gid=1028252150#gid=1028252150"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      📅 Abrir el calendario de vacaciones
-    </a>
   </section>
 
   <section class="card">
-    <h2>¿Cómo funciona?</h2>
-
-    <p>1. Abre el calendario compartido.</p>
-    <p>2. Añade o modifica los períodos de vacaciones.</p>
-    <p>3. Los cambios se guardan automáticamente.</p>
-    <p>4. Ambos podéis consultar el historial de modificaciones.</p>
+    <h2>Historial de modificaciones</h2>
+    <div id="history">
+      Cargando historial...
+    </div>
   </section>
+
+  <section class="card">
+    <h2>Administración</h2>
+
+    <p class="muted">
+      La consulta de la información está disponible para todos.
+      La gestión está reservada al administrador.
+    </p>
+
+    <button class="button" id="adminButton" type="button"
+      onclick="toggleAdmin()">
+      Acceso del administrador
+    </button>
+
+    <div id="adminPanel" class="admin-panel">
+
+      <div class="admin-label">Modo administrador</div>
+
+      <h2>Añadir vacaciones</h2>
+
+      <form id="vacationForm">
+        <label for="start">Fecha de inicio</label>
+        <input type="date" id="start" required>
+
+        <label for="end">Fecha de fin</label>
+        <input type="date" id="end" required>
+
+        <label for="notes">Observaciones (opcional)</label>
+        <textarea id="notes" maxlength="500"
+          placeholder="Observaciones..."></textarea>
+
+        <button class="button" type="submit">
+          Añadir período
+        </button>
+      </form>
+
+      <div id="deleteSection" style="margin-top:25px">
+        <h2>Eliminar un período</h2>
+        <div id="deleteList"></div>
+      </div>
+
+      <div style="margin-top:25px">
+        <h2>Modificar días adquiridos</h2>
+
+        <label for="newAcquired">Número de días adquiridos</label>
+        <input type="number" id="newAcquired"
+          min="0" max="1000" step="0.5">
+
+        <button class="button" type="button"
+          onclick="updateAcquired()">
+          Guardar los días
+        </button>
+      </div>
+
+      <button class="button secondary" type="button"
+        onclick="logoutAdmin()" style="margin-top:22px">
+        Cerrar sesión de administrador
+      </button>
+    </div>
+
+    <div id="status" class="status" role="status"></div>
+  </section>
+
+  <div class="notice">
+    Los períodos y las modificaciones se guardan en el registro compartido.
+    El cálculo cuenta los días de lunes a sábado, excluyendo los domingos
+    y los días festivos configurados.
+  </div>
 
 </main>
 
 <footer>
-  Espacio privado de seguimiento de vacaciones · 2026–2027
+  Espacio compartido de seguimiento de vacaciones · 2026–2027
 </footer>
+
+<script>
+  // ------------------------------------------------
+  // CONFIGURACIÓN
+  // ------------------------------------------------
+
+  const API_URL =
+    "https://script.google.com/macros/s/AKfycbzM90XJfE_1BfzdyJohgvzHWLFSe1GCJRhYK7vRvt3ltfxbJ9_karw_BnBSSL5AQGa1/exec";
+
+  let currentData = null;
+  let adminPassword = null;
+  let pendingAction = false;
+  let activeFrame = null;
+
+  // ------------------------------------------------
+  // LECTURA DE DATOS (JSONP)
+  // ------------------------------------------------
+
+  function loadData() {
+    document.getElementById("lastUpdate").textContent =
+      "Actualizando información...";
+
+    const callbackName =
+      "vacacionesCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
+
+    const script = document.createElement("script");
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      showStatus("No se pudo cargar la información. Comprueba tu conexión.",
+        true);
+      document.getElementById("lastUpdate").textContent =
+        "No se pudo actualizar.";
+    }, 15000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = function(data) {
+      cleanup();
+      currentData = data;
+      renderData();
+    };
+
+    script.onerror = function() {
+      cleanup();
+      showStatus("Error de conexión con el servidor.", true);
+      document.getElementById("lastUpdate").textContent =
+        "Error de conexión.";
+    };
+
+    script.src = API_URL + "?callback=" +
+      encodeURIComponent(callbackName) +
+      "&t=" + Date.now();
+
+    document.body.appendChild(script);
+  }
+
+  // ------------------------------------------------
+  // PRESENTACIÓN DE DATOS
+  // ------------------------------------------------
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(
+      /[&<>"']/g,
+      function(char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char];
+      }
+    );
+  }
+
+  function formatDate(value) {
+    if (!value) return "—";
+
+    const parts = String(value).split("-");
+    if (parts.length !== 3) return escapeHtml(value);
+
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+  }
+
+  function renderData() {
+    const data = currentData;
+    if (!data) return;
+
+    const vacations = data.vacations || [];
+    const history = data.history || [];
+
+    const taken = vacations.reduce(
+      (total, item) => total + (Number(item.days) || 0), 0
+    );
+
+    const acquired = Number(data.acquired) || 0;
+    const balance = acquired - taken;
+
+    document.getElementById("acquired").textContent = acquired;
+    document.getElementById("taken").textContent = taken;
+    document.getElementById("balance").textContent = balance;
+
+    document.getElementById("newAcquired").value = acquired;
+
+    document.getElementById("lastUpdate").textContent =
+      "Última actualización: " + new Date().toLocaleString("es-ES");
+
+    const sortedVacations = [...vacations].sort(
+      (a, b) => a.start.localeCompare(b.start)
+    );
+
+    const vacationContainer = document.getElementById("vacations");
+
+    if (!sortedVacations.length) {
+      vacationContainer.innerHTML =
+        '<p class="muted">Todavía no hay períodos de vacaciones registrados.</p>';
+    } else {
+      vacationContainer.innerHTML = sortedVacations.map(item => `
+        <div class="vacation">
+          <div class="vacation-title">
+            ${formatDate(item.start)} – ${formatDate(item.end)}
+          </div>
+          <div>${escapeHtml(item.days)} días</div>
+          ${item.notes ? `<div class="muted">${escapeHtml(item.notes)}</div>` : ""}
+          <div class="muted">Registrado por: ${escapeHtml(item.user)}</div>
+        </div>
+      `).join("");
+    }
+
+    const historyContainer = document.getElementById("history");
+
+    if (!history.length) {
+      historyContainer.innerHTML =
+        '<p class="muted">Todavía no hay modificaciones registradas.</p>';
+    } else {
+      historyContainer.innerHTML = history.map(item => `
+        <div class="history-item">
+          <strong>${escapeHtml(item.action)}</strong>
+          <div class="muted">${escapeHtml(item.date)}</div>
+          <div class="muted">Usuario: ${escapeHtml(item.user)}</div>
+          ${item.oldValue ? `<div class="muted">Antes: ${escapeHtml(item.oldValue)}</div>` : ""}
+          ${item.newValue ? `<div class="muted">Después: ${escapeHtml(item.newValue)}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    renderDeleteList();
+  }
+
+  function renderDeleteList() {
+    const container = document.getElementById("deleteList");
+
+    if (!currentData || !currentData.vacations.length) {
+      container.innerHTML =
+        '<p class="muted">No hay períodos que eliminar.</p>';
+      return;
+    }
+
+    container.innerHTML = currentData.vacations.map(item => `
+      <div class="vacation">
+        <div class="vacation-title">
+          ${formatDate(item.start)} – ${formatDate(item.end)}
+          (${escapeHtml(item.days)} días)
+        </div>
+        <button class="button danger" type="button"
+          onclick="removeVacation('${escapeHtml(item.id)}')">
+          Eliminar
+        </button>
+      </div>
+    `).join("");
+  }
+
+  // ------------------------------------------------
+  // ADMINISTRADOR
+  // ------------------------------------------------
+
+  function toggleAdmin() {
+    if (adminPassword) {
+      logoutAdmin();
+      return;
+    }
+
+    const password = prompt(
+      "Introduce la contraseña de administrador:"
+    );
+
+    if (password === null || !password) return;
+
+    adminPassword = password;
+
+    document.getElementById("adminPanel")
+      .classList.add("visible");
+
+    document.getElementById("adminButton").textContent =
+      "Cerrar el acceso de administrador";
+
+    showStatus("Modo administrador activado.");
+  }
+
+  function logoutAdmin() {
+    adminPassword = null;
+
+    document.getElementById("adminPanel")
+      .classList.remove("visible");
+
+    document.getElementById("adminButton").textContent =
+      "Acceso del administrador";
+
+    showStatus("Sesión de administrador cerrada.");
+  }
+
+  // ------------------------------------------------
+  // ENVÍO DE MODIFICACIONES
+  // ------------------------------------------------
+
+  function sendAction(payload) {
+    if (!adminPassword) {
+      showStatus("Acceso de administrador necesario.", true);
+      return;
+    }
+
+    if (pendingAction) return;
+
+    pendingAction = true;
+    showStatus("Guardando los cambios...");
+
+    payload.password = adminPassword;
+
+    const iframe = document.createElement("iframe");
+    const frameName = "vacaciones_frame_" + Date.now();
+
+    iframe.name = frameName;
+    iframe.style.display = "none";
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = API_URL;
+    form.target = frameName;
+    form.style.display = "none";
+
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = "payload";
+    input.value = JSON.stringify(payload);
+
+    form.appendChild(input);
+    document.body.appendChild(iframe);
+    document.body.appendChild(form);
+
+    activeFrame = iframe;
+
+    const timeout = setTimeout(() => {
+      if (!pendingAction) return;
+
+      pendingAction = false;
+      showStatus(
+        "No se ha recibido respuesta. Comprueba si el cambio se ha guardado antes de volver a intentarlo.",
+        true
+      );
+      cleanup();
+    }, 20000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      form.remove();
+      iframe.remove();
+      activeFrame = null;
+    }
+
+    function onMessage(event) {
+      if (!activeFrame || event.source !== activeFrame.contentWindow) {
+        return;
+      }
+
+      if (!event.data || event.data.type !== "vacaciones-result") {
+        return;
+      }
+
+      window.removeEventListener("message", onMessage);
+      pendingAction = false;
+      cleanup();
+
+      const result = event.data.result;
+
+      if (result && result.ok) {
+        showStatus(result.message || "Cambios guardados correctamente.");
+        document.getElementById("vacationForm").reset();
+        loadData();
+      } else {
+        showStatus(
+          result && result.message
+            ? result.message
+            : "No se pudo guardar el cambio.",
+          true
+        );
+      }
+    }
+
+    window.addEventListener("message", onMessage);
+
+    form.submit();
+  }
+
+  // ------------------------------------------------
+  // AÑADIR VACACIONES
+  // ------------------------------------------------
+
+  document.getElementById("vacationForm")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const start = document.getElementById("start").value;
+      const end = document.getElementById("end").value;
+      const notes = document.getElementById("notes").value;
+
+      if (!start || !end || end < start) {
+        showStatus("Comprueba las fechas seleccionadas.", true);
+        return;
+      }
+
+      sendAction({
+        action: "save",
+        data: {
+          start: start,
+          end: end,
+          notes: notes,
+          user: "Empleador"
+        }
+      });
+    });
+
+  // ------------------------------------------------
+  // ELIMINAR VACACIONES
+  // ------------------------------------------------
+
+  function removeVacation(id) {
+    if (!confirm("¿Seguro que quieres eliminar este período?")) {
+      return;
+    }
+
+    sendAction({
+      action: "delete",
+      id: id,
+      user: "Empleador"
+    });
+  }
+
+  // ------------------------------------------------
+  // MODIFICAR DÍAS ADQUIRIDOS
+  // ------------------------------------------------
+
+  function updateAcquired() {
+    const value = Number(
+      document.getElementById("newAcquired").value
+    );
+
+    if (!Number.isFinite(value) || value < 0 || value > 1000) {
+      showStatus("Introduce un número de días válido.", true);
+      return;
+    }
+
+    sendAction({
+      action: "acquired",
+      value: value,
+      user: "Empleador"
+    });
+  }
+
+  // ------------------------------------------------
+  // MENSAJES
+  // ------------------------------------------------
+
+  function showStatus(message, error) {
+    const element = document.getElementById("status");
+    element.textContent = message;
+    element.className = "status " + (error ? "error" : "success");
+  }
+
+  // Carga inicial y actualización automática cada 30 segundos
+  loadData();
+  setInterval(loadData, 30000);
+
+</script>
 
 </body>
 </html>
