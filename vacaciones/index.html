@@ -64,6 +64,20 @@ footer{text-align:center;color:#92978f;font-size:12px;padding:22px}
 <button class="button" type="submit">Añadir período<span class="fr" style="color:#e8eee8">Ajouter la période</span></button>
 </form>
 <div style="margin-top:24px"><h2>Eliminar un período<span class="sub">Supprimer une période</span></h2><div id="deleteList"></div></div>
+ <div style="margin-top:24px;border-top:1px solid #e8ece6;padding-top:16px">
+  <h2>
+    Borrar el historial de modificaciones
+    <span class="sub">Effacer l’historique des modifications</span>
+  </h2>
+  <p class="muted">
+    Esta acción elimina todas las entradas del historial, pero no modifica los períodos de vacaciones.
+    <span class="fr">Cette action supprime toutes les entrées de l’historique, sans modifier les périodes de congés.</span>
+  </p>
+  <button class="button danger" type="button" onclick="clearHistory()">
+    Borrar historial
+    <span class="fr" style="color:#fff">Effacer l’historique</span>
+  </button>
+</div>
 <button class="button secondary" type="button" onclick="logoutAdmin()">Cerrar sesión de administrador<span class="fr">Fermer la session administrateur</span></button>
 </div><div id="status" class="status" role="status"></div>
 </section>
@@ -133,6 +147,13 @@ document.getElementById("vacationForm").addEventListener("submit",e=>{
  sendAction({action:"save",data:{start,end,notes,user:"Empleador"}});
 });
 function removeVacation(id){if(!confirm("¿Eliminar este período? / Supprimer cette période ?"))return;sendAction({action:"delete",id,user:"Empleador"})}
+function clearHistory() {
+  const confirmation = confirm(
+    "¿Borrar todo el historial de modificaciones?\nEffacer tout l’historique des modifications ?"
+  );
+  if (!confirmation) return;
+  sendAction({ action: "clearHistory" });
+}
 loadData();setInterval(loadData,30000);
 </script>
 </body></html>
