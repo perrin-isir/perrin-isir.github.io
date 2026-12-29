@@ -139,7 +139,7 @@ function sendAction(payload,callback){
  function cleanup(){clearTimeout(timeout);window.removeEventListener("message",onMessage);form.remove();iframe.remove();activeFrame=null}
  function finish(result){if(finished)return;finished=true;pendingAction=false;cleanup();if(callback){callback(!!result.ok,result.message);return}if(result.ok){showStatus(result.message||"Cambios guardados.","Modifications enregistrées.");document.getElementById("vacationForm").reset();loadData()}else{showStatus(result.message||"No se pudo guardar.","Enregistrement impossible.",true)}}
  function onMessage(e){if(!activeFrame||e.source!==activeFrame.contentWindow||!e.data||e.data.type!=="vacaciones-result")return;finish(e.data.result||{ok:false})}
- window.addEventListener("message",onMessage);form.submit();
+ window.addEventListener("message",onMessage);console.log("Envoi vers Apps Script :", payload.action);console.log("Adresse utilisée :", form.action);form.submit();
 }
 document.getElementById("vacationForm").addEventListener("submit",e=>{
  e.preventDefault();const start=document.getElementById("start").value,end=document.getElementById("end").value,notes=document.getElementById("notes").value;
