@@ -139,6 +139,7 @@ function sendAction(payload,callback){
  function cleanup(){clearTimeout(timeout);window.removeEventListener("message",onMessage);form.remove();iframe.remove();activeFrame=null}
  function finish(result){if(finished)return;finished=true;pendingAction=false;cleanup();if(callback){callback(!!result.ok,result.message);return}if(result.ok){showStatus(result.message||"Cambios guardados.","Modifications enregistrées.");document.getElementById("vacationForm").reset();loadData()}else{showStatus(result.message||"No se pudo guardar.","Enregistrement impossible.",true)}}
  function onMessage(e){
+  console.log("MESSAGE REÇU :", e.origin, e.data, e.source);
   if(e.origin !== "https://perrin-isir.github.io" &&
      !e.origin.endsWith(".googleusercontent.com")) return;
 
