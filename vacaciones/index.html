@@ -1,762 +1,138 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="googlebot" content="noindex, nofollow">
-
-  <title>Mis vacaciones</title>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f6f3;
-      color: #30382f;
-    }
-
-    header {
-      background: #647d68;
-      color: white;
-      padding: 32px 18px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 29px;
-      font-weight: 500;
-    }
-
-    header p {
-      margin: 9px 0 0;
-      opacity: .9;
-    }
-
-    main {
-      max-width: 850px;
-      margin: 28px auto;
-      padding: 0 16px;
-    }
-
-    .card {
-      background: white;
-      padding: 23px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-      box-shadow: 0 3px 14px rgba(0,0,0,.04);
-    }
-
-    h2 {
-      margin: 0 0 18px;
-      color: #526d57;
-      font-size: 19px;
-    }
-
-    .dashboard {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .stat {
-      background: #f1f5ef;
-      border-radius: 11px;
-      padding: 17px 10px;
-      text-align: center;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 27px;
-      color: #526d57;
-      margin-bottom: 6px;
-    }
-
-    .stat span {
-      font-size: 13px;
-      color: #687267;
-    }
-
-    .info {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid #eeeeea;
-    }
-
-    .info:last-child { border-bottom: none; }
-
-    .info span:last-child {
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .notice {
-      background: #f1f5ef;
-      border-radius: 9px;
-      padding: 14px;
-      font-size: 14px;
-      line-height: 1.6;
-      margin-top: 15px;
-    }
-
-    .button {
-      display: inline-block;
-      border: 0;
-      border-radius: 8px;
-      background: #647d68;
-      color: white;
-      padding: 12px 17px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-      margin-top: 8px;
-    }
-
-    .button:hover { background: #4c6551; }
-
-    .button.secondary {
-      background: #e9eee7;
-      color: #526d57;
-    }
-
-    .button.danger { background: #a45e55; }
-
-    .button:disabled {
-      opacity: .5;
-      cursor: wait;
-    }
-
-    label {
-      display: block;
-      margin: 13px 0 6px;
-      font-size: 14px;
-      font-weight: bold;
-      color: #526d57;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #dce2d9;
-      border-radius: 8px;
-      font: inherit;
-      background: white;
-      color: #30382f;
-    }
-
-    textarea {
-      min-height: 75px;
-      resize: vertical;
-    }
-
-    .vacation, .history-item {
-      border-bottom: 1px solid #eeeeea;
-      padding: 14px 0;
-    }
-
-    .vacation:last-child, .history-item:last-child {
-      border-bottom: none;
-    }
-
-    .vacation-title {
-      font-weight: bold;
-      color: #526d57;
-      margin-bottom: 5px;
-    }
-
-    .muted {
-      color: #858d82;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .admin-panel {
-      display: none;
-      border-top: 1px solid #e8ece6;
-      margin-top: 18px;
-      padding-top: 18px;
-    }
-
-    .admin-panel.visible { display: block; }
-
-    .admin-label {
-      display: inline-block;
-      color: #526d57;
-      background: #edf3eb;
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-
-    .status {
-      font-size: 14px;
-      margin-top: 12px;
-      line-height: 1.5;
-    }
-
-    .error { color: #a0443c; }
-    .success { color: #527b58; }
-
-    footer {
-      text-align: center;
-      color: #92978f;
-      font-size: 12px;
-      padding: 25px;
-    }
-
-    @media (max-width: 520px) {
-      header h1 { font-size: 25px; }
-      .card { padding: 18px; }
-      .dashboard { gap: 7px; }
-      .stat { padding: 14px 5px; }
-      .stat strong { font-size: 23px; }
-      .stat span { font-size: 11px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Mis vacaciones / Mes congés</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f6f3;color:#30382f}
+header{background:#647d68;color:#fff;padding:28px 16px;text-align:center}header h1{margin:0;font-size:28px;font-weight:500}header p{margin:8px 0 0}
+main{max-width:900px;margin:24px auto;padding:0 15px}.card{background:#fff;padding:21px;border-radius:14px;margin-bottom:17px;box-shadow:0 3px 14px #00000008}
+h2{font-size:19px;color:#526d57;margin:0 0 15px}.sub{display:block;font-size:12px;font-weight:400;color:#858d82;margin-top:3px}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f1f5ef;border-radius:10px;padding:15px 7px;text-align:center}.stat strong{display:block;font-size:26px;color:#526d57;margin-bottom:5px}.stat span{font-size:13px;color:#687267}
+.info{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee}.info:last-child{border:0}.info>span:last-child{text-align:right;font-weight:600}
+.bilingual{display:block}.fr{display:block;font-size:12px;color:#858d82;font-weight:400;margin-top:3px;line-height:1.35}
+.notice{background:#f1f5ef;border-radius:9px;padding:14px;font-size:14px;line-height:1.5;margin-top:14px}
+.button{border:0;border-radius:8px;background:#647d68;color:#fff;padding:11px 16px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:8px}.button:hover{background:#4c6551}.secondary{background:#e9eee7;color:#526d57}.danger{background:#a45e55}.button:disabled{opacity:.5;cursor:wait}
+label{display:block;margin:13px 0 6px;font-size:14px;font-weight:bold;color:#526d57}input,textarea{width:100%;padding:11px;border:1px solid #dce2d9;border-radius:8px;font:inherit;background:#fff;color:#30382f}textarea{min-height:70px;resize:vertical}
+.item{border-bottom:1px solid #eee;padding:13px 0}.item:last-child{border:0}.item-title{font-weight:bold;color:#526d57;margin-bottom:4px}.muted{color:#858d82;font-size:13px;line-height:1.5}
+.month-row{display:grid;grid-template-columns:1.2fr .8fr .8fr .9fr;gap:8px;padding:10px 4px;border-bottom:1px solid #eee;font-size:13px;align-items:center}.month-row.head{font-weight:bold;color:#526d57;background:#f6f8f5}.month-row span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.positive{color:#527b58}.negative{color:#a0443c}
+.admin-panel{display:none;border-top:1px solid #e8ece6;margin-top:18px;padding-top:17px}.admin-panel.visible{display:block}.admin-label{display:inline-block;color:#526d57;background:#edf3eb;padding:6px 10px;border-radius:20px;font-size:12px;margin-bottom:12px}
+.status{font-size:14px;margin-top:12px;line-height:1.5;white-space:pre-line}.error{color:#a0443c}.success{color:#527b58}
+footer{text-align:center;color:#92978f;font-size:12px;padding:22px}
+@media(max-width:520px){header h1{font-size:24px}.card{padding:17px}.dashboard{gap:6px}.stat{padding:13px 4px}.stat strong{font-size:22px}.stat span{font-size:11px}.month-row{grid-template-columns:1fr .65fr .65fr .75fr;font-size:11px;gap:4px}}
+</style>
 </head>
-
 <body>
-
-<header>
-  <h1>🌿 Mis vacaciones</h1>
-  <p>Seguimiento compartido de las vacaciones</p>
-</header>
-
+<header><h1>🌿 Mis vacaciones</h1><p>Seguimiento compartido de las vacaciones<span class="fr">Suivi partagé des congés</span></p></header>
 <main>
-
-  <section class="card">
-    <h2>Resumen de vacaciones</h2>
-
-    <div class="dashboard">
-      <div class="stat">
-        <strong id="acquired">—</strong>
-        <span>Días adquiridos</span>
-      </div>
-      <div class="stat">
-        <strong id="taken">—</strong>
-        <span>Días disfrutados</span>
-      </div>
-      <div class="stat">
-        <strong id="balance">—</strong>
-        <span>Días restantes</span>
-      </div>
-    </div>
-
-    <div id="lastUpdate" class="muted" style="margin-top:14px">
-      Cargando información...
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Información del contrato</h2>
-
-    <div class="info">
-      <span>Fecha de inicio</span>
-      <span>01/09/2026</span>
-    </div>
-    <div class="info">
-      <span>Tipo de mensualización</span>
-      <span>52 semanas</span>
-    </div>
-    <div class="info">
-      <span>Lunes</span>
-      <span>14:00 – 19:00</span>
-    </div>
-    <div class="info">
-      <span>Martes</span>
-      <span>14:00 – 19:00</span>
-    </div>
-    <div class="info">
-      <span>Miércoles</span>
-      <span>08:30 – 18:30</span>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Períodos de vacaciones</h2>
-    <div id="vacations">
-      Cargando vacaciones...
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Historial de modificaciones</h2>
-    <div id="history">
-      Cargando historial...
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Administración</h2>
-
-    <p class="muted">
-      La consulta de la información está disponible para todos.
-      La gestión está reservada al administrador.
-    </p>
-
-    <button class="button" id="adminButton" type="button"
-      onclick="toggleAdmin()">
-      Acceso del administrador
-    </button>
-
-    <div id="adminPanel" class="admin-panel">
-
-      <div class="admin-label">Modo administrador</div>
-
-      <h2>Añadir vacaciones</h2>
-
-      <form id="vacationForm">
-        <label for="start">Fecha de inicio</label>
-        <input type="date" id="start" required>
-
-        <label for="end">Fecha de fin</label>
-        <input type="date" id="end" required>
-
-        <label for="notes">Observaciones (opcional)</label>
-        <textarea id="notes" maxlength="500"
-          placeholder="Observaciones..."></textarea>
-
-        <button class="button" type="submit">
-          Añadir período
-        </button>
-      </form>
-
-      <div id="deleteSection" style="margin-top:25px">
-        <h2>Eliminar un período</h2>
-        <div id="deleteList"></div>
-      </div>
-
-      <div style="margin-top:25px">
-        <h2>Modificar días adquiridos</h2>
-
-        <label for="newAcquired">Número de días adquiridos</label>
-        <input type="number" id="newAcquired"
-          min="0" max="1000" step="0.5">
-
-        <button class="button" type="button"
-          onclick="updateAcquired()">
-          Guardar los días
-        </button>
-      </div>
-
-      <button class="button secondary" type="button"
-        onclick="logoutAdmin()" style="margin-top:22px">
-        Cerrar sesión de administrador
-      </button>
-    </div>
-
-    <div id="status" class="status" role="status"></div>
-  </section>
-
-  <div class="notice">
-    Los períodos y las modificaciones se guardan en el registro compartido.
-    El cálculo cuenta los días de lunes a sábado, excluyendo los domingos
-    y los días festivos configurados.
-  </div>
-
+<section class="card">
+<h2>Resumen de vacaciones<span class="sub">Résumé des congés</span></h2>
+<div class="dashboard">
+<div class="stat"><strong id="acquired">—</strong><span>Días adquiridos<span class="fr">Jours acquis</span></span></div>
+<div class="stat"><strong id="taken">—</strong><span>Días disfrutados<span class="fr">Jours pris</span></span></div>
+<div class="stat"><strong id="balance">—</strong><span>Días restantes<span class="fr">Solde restant</span></span></div>
+</div><div id="lastUpdate" class="muted" style="margin-top:13px">Cargando información...<span class="fr">Chargement des informations...</span></div>
+</section>
+<section class="card">
+<h2>Seguimiento mensual<span class="sub">Suivi mois par mois</span></h2>
+<p class="muted">Se adquieren 2,5 días al finalizar cada mes completo. Los días disfrutados se descuentan en el mes correspondiente.<span class="fr">2,5 jours sont acquis à la fin de chaque mois complet. Les jours pris sont déduits du mois correspondant.</span></p>
+<div id="monthly"><p class="muted">Cargando el resumen mensual...<span class="fr">Chargement du récapitulatif mensuel...</span></p></div>
+</section>
+<section class="card">
+<h2>Información del contrato<span class="sub">Informations sur le contrat</span></h2>
+<div class="info"><span>Fecha de inicio<span class="fr">Date de début</span></span><span>01/09/2026</span></div>
+<div class="info"><span>Tipo de mensualización<span class="fr">Type de mensualisation</span></span><span>52 semanas<span class="fr">52 semaines</span></span></div>
+<div class="info"><span>Lunes<span class="fr">Lundi</span></span><span>14:00 – 19:00</span></div>
+<div class="info"><span>Martes<span class="fr">Mardi</span></span><span>14:00 – 19:00</span></div>
+<div class="info"><span>Miércoles<span class="fr">Mercredi</span></span><span>08:30 – 18:30</span></div>
+</section>
+<section class="card"><h2>Períodos de vacaciones<span class="sub">Périodes de congés</span></h2><div id="vacations">Cargando...<span class="fr">Chargement...</span></div></section>
+<section class="card"><h2>Historial de modificaciones<span class="sub">Historique des modifications</span></h2><div id="history">Cargando...<span class="fr">Chargement...</span></div></section>
+<section class="card">
+<h2>Administración<span class="sub">Administration</span></h2>
+<p class="muted">La consulta está disponible para todos. La gestión está reservada al administrador.<span class="fr">La consultation est ouverte à tous. La gestion est réservée à l’administrateur.</span></p>
+<button class="button" id="adminButton" type="button" onclick="toggleAdmin()">Acceso del administrador<span class="fr" style="color:#e8eee8">Accès administrateur</span></button>
+<div id="adminPanel" class="admin-panel">
+<div class="admin-label">Modo administrador<span class="fr">Mode administrateur</span></div>
+<h2>Añadir vacaciones<span class="sub">Ajouter des congés</span></h2>
+<form id="vacationForm">
+<label for="start">Fecha de inicio<span class="fr">Date de début</span></label><input type="date" id="start" required>
+<label for="end">Fecha de fin<span class="fr">Date de fin</span></label><input type="date" id="end" required>
+<label for="notes">Observaciones (opcional)<span class="fr">Remarques (facultatif)</span></label><textarea id="notes" maxlength="500" placeholder="Observaciones... / Remarques..."></textarea>
+<button class="button" type="submit">Añadir período<span class="fr" style="color:#e8eee8">Ajouter la période</span></button>
+</form>
+<div style="margin-top:24px"><h2>Eliminar un período<span class="sub">Supprimer une période</span></h2><div id="deleteList"></div></div>
+<button class="button secondary" type="button" onclick="logoutAdmin()">Cerrar sesión de administrador<span class="fr">Fermer la session administrateur</span></button>
+</div><div id="status" class="status" role="status"></div>
+</section>
+<div class="notice">El cálculo mostrado cuenta los días de lunes a sábado, excluyendo los domingos y los días festivos configurados. Las fechas de inicio y fin se incluyen.<span class="fr">Le calcul affiché compte les jours du lundi au samedi, sauf les dimanches et les jours fériés configurés. Les dates de début et de fin sont incluses.</span></div>
 </main>
-
-<footer>
-  Espacio compartido de seguimiento de vacaciones · 2026–2027
-</footer>
-
+<footer>Espacio compartido de seguimiento de vacaciones · 2026–2027<span class="fr">Espace partagé de suivi des congés · 2026–2027</span></footer>
 <script>
-  // ------------------------------------------------
-  // CONFIGURACIÓN
-  // ------------------------------------------------
-
-  const API_URL =
-    "https://script.google.com/macros/s/AKfycbzM90XJfE_1BfzdyJohgvzHWLFSe1GCJRhYK7vRvt3ltfxbJ9_karw_BnBSSL5AQGa1/exec";
-
-  let currentData = null;
-  let adminPassword = null;
-  let pendingAction = false;
-  let activeFrame = null;
-
-  // ------------------------------------------------
-  // LECTURA DE DATOS (JSONP)
-  // ------------------------------------------------
-
-  function loadData() {
-    document.getElementById("lastUpdate").textContent =
-      "Actualizando información...";
-
-    const callbackName =
-      "vacacionesCallback_" + Date.now() + "_" +
-      Math.floor(Math.random() * 100000);
-
-    const script = document.createElement("script");
-
-    const timeout = setTimeout(() => {
-      cleanup();
-      showStatus("No se pudo cargar la información. Comprueba tu conexión.",
-        true);
-      document.getElementById("lastUpdate").textContent =
-        "No se pudo actualizar.";
-    }, 15000);
-
-    function cleanup() {
-      clearTimeout(timeout);
-      delete window[callbackName];
-      script.remove();
-    }
-
-    window[callbackName] = function(data) {
-      cleanup();
-      currentData = data;
-      renderData();
-    };
-
-    script.onerror = function() {
-      cleanup();
-      showStatus("Error de conexión con el servidor.", true);
-      document.getElementById("lastUpdate").textContent =
-        "Error de conexión.";
-    };
-
-    script.src = API_URL + "?callback=" +
-      encodeURIComponent(callbackName) +
-      "&t=" + Date.now();
-
-    document.body.appendChild(script);
-  }
-
-  // ------------------------------------------------
-  // PRESENTACIÓN DE DATOS
-  // ------------------------------------------------
-
-  function escapeHtml(value) {
-    return String(value == null ? "" : value).replace(
-      /[&<>"']/g,
-      function(char) {
-        return {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;"
-        }[char];
-      }
-    );
-  }
-
-  function formatDate(value) {
-    if (!value) return "—";
-
-    const parts = String(value).split("-");
-    if (parts.length !== 3) return escapeHtml(value);
-
-    return parts[2] + "/" + parts[1] + "/" + parts[0];
-  }
-
-  function renderData() {
-    const data = currentData;
-    if (!data) return;
-
-    const vacations = data.vacations || [];
-    const history = data.history || [];
-
-    const taken = vacations.reduce(
-      (total, item) => total + (Number(item.days) || 0), 0
-    );
-
-    const acquired = Number(data.acquired) || 0;
-    const balance = acquired - taken;
-
-    document.getElementById("acquired").textContent = acquired;
-    document.getElementById("taken").textContent = taken;
-    document.getElementById("balance").textContent = balance;
-
-    document.getElementById("newAcquired").value = acquired;
-
-    document.getElementById("lastUpdate").textContent =
-      "Última actualización: " + new Date().toLocaleString("es-ES");
-
-    const sortedVacations = [...vacations].sort(
-      (a, b) => a.start.localeCompare(b.start)
-    );
-
-    const vacationContainer = document.getElementById("vacations");
-
-    if (!sortedVacations.length) {
-      vacationContainer.innerHTML =
-        '<p class="muted">Todavía no hay períodos de vacaciones registrados.</p>';
-    } else {
-      vacationContainer.innerHTML = sortedVacations.map(item => `
-        <div class="vacation">
-          <div class="vacation-title">
-            ${formatDate(item.start)} – ${formatDate(item.end)}
-          </div>
-          <div>${escapeHtml(item.days)} días</div>
-          ${item.notes ? `<div class="muted">${escapeHtml(item.notes)}</div>` : ""}
-          <div class="muted">Registrado por: ${escapeHtml(item.user)}</div>
-        </div>
-      `).join("");
-    }
-
-    const historyContainer = document.getElementById("history");
-
-    if (!history.length) {
-      historyContainer.innerHTML =
-        '<p class="muted">Todavía no hay modificaciones registradas.</p>';
-    } else {
-      historyContainer.innerHTML = history.map(item => `
-        <div class="history-item">
-          <strong>${escapeHtml(item.action)}</strong>
-          <div class="muted">${escapeHtml(item.date)}</div>
-          <div class="muted">Usuario: ${escapeHtml(item.user)}</div>
-          ${item.oldValue ? `<div class="muted">Antes: ${escapeHtml(item.oldValue)}</div>` : ""}
-          ${item.newValue ? `<div class="muted">Después: ${escapeHtml(item.newValue)}</div>` : ""}
-        </div>
-      `).join("");
-    }
-
-    renderDeleteList();
-  }
-
-  function renderDeleteList() {
-    const container = document.getElementById("deleteList");
-
-    if (!currentData || !currentData.vacations.length) {
-      container.innerHTML =
-        '<p class="muted">No hay períodos que eliminar.</p>';
-      return;
-    }
-
-    container.innerHTML = currentData.vacations.map(item => `
-      <div class="vacation">
-        <div class="vacation-title">
-          ${formatDate(item.start)} – ${formatDate(item.end)}
-          (${escapeHtml(item.days)} días)
-        </div>
-        <button class="button danger" type="button"
-          onclick="removeVacation('${escapeHtml(item.id)}')">
-          Eliminar
-        </button>
-      </div>
-    `).join("");
-  }
-
-  // ------------------------------------------------
-  // ADMINISTRADOR
-  // ------------------------------------------------
-
-  function toggleAdmin() {
-    if (adminPassword) {
-      logoutAdmin();
-      return;
-    }
-
-    const password = prompt(
-      "Introduce la contraseña de administrador:"
-    );
-
-    if (password === null || !password) return;
-
-    adminPassword = password;
-
-    document.getElementById("adminPanel")
-      .classList.add("visible");
-
-    document.getElementById("adminButton").textContent =
-      "Cerrar el acceso de administrador";
-
-    showStatus("Modo administrador activado.");
-  }
-
-  function logoutAdmin() {
-    adminPassword = null;
-
-    document.getElementById("adminPanel")
-      .classList.remove("visible");
-
-    document.getElementById("adminButton").textContent =
-      "Acceso del administrador";
-
-    showStatus("Sesión de administrador cerrada.");
-  }
-
-  // ------------------------------------------------
-  // ENVÍO DE MODIFICACIONES
-  // ------------------------------------------------
-
-  function sendAction(payload) {
-    if (!adminPassword) {
-      showStatus("Acceso de administrador necesario.", true);
-      return;
-    }
-
-    if (pendingAction) return;
-
-    pendingAction = true;
-    showStatus("Guardando los cambios...");
-
-    payload.password = adminPassword;
-
-    const iframe = document.createElement("iframe");
-    const frameName = "vacaciones_frame_" + Date.now();
-
-    iframe.name = frameName;
-    iframe.style.display = "none";
-
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = API_URL;
-    form.target = frameName;
-    form.style.display = "none";
-
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = "payload";
-    input.value = JSON.stringify(payload);
-
-    form.appendChild(input);
-    document.body.appendChild(iframe);
-    document.body.appendChild(form);
-
-    activeFrame = iframe;
-
-    const timeout = setTimeout(() => {
-      if (!pendingAction) return;
-
-      pendingAction = false;
-      showStatus(
-        "No se ha recibido respuesta. Comprueba si el cambio se ha guardado antes de volver a intentarlo.",
-        true
-      );
-      cleanup();
-    }, 20000);
-
-    function cleanup() {
-      clearTimeout(timeout);
-      form.remove();
-      iframe.remove();
-      activeFrame = null;
-    }
-
-    function onMessage(event) {
-      if (!activeFrame || event.source !== activeFrame.contentWindow) {
-        return;
-      }
-
-      if (!event.data || event.data.type !== "vacaciones-result") {
-        return;
-      }
-
-      window.removeEventListener("message", onMessage);
-      pendingAction = false;
-      cleanup();
-
-      const result = event.data.result;
-
-      if (result && result.ok) {
-        showStatus(result.message || "Cambios guardados correctamente.");
-        document.getElementById("vacationForm").reset();
-        loadData();
-      } else {
-        showStatus(
-          result && result.message
-            ? result.message
-            : "No se pudo guardar el cambio.",
-          true
-        );
-      }
-    }
-
-    window.addEventListener("message", onMessage);
-
-    form.submit();
-  }
-
-  // ------------------------------------------------
-  // AÑADIR VACACIONES
-  // ------------------------------------------------
-
-  document.getElementById("vacationForm")
-    .addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const start = document.getElementById("start").value;
-      const end = document.getElementById("end").value;
-      const notes = document.getElementById("notes").value;
-
-      if (!start || !end || end < start) {
-        showStatus("Comprueba las fechas seleccionadas.", true);
-        return;
-      }
-
-      sendAction({
-        action: "save",
-        data: {
-          start: start,
-          end: end,
-          notes: notes,
-          user: "Empleador"
-        }
-      });
-    });
-
-  // ------------------------------------------------
-  // ELIMINAR VACACIONES
-  // ------------------------------------------------
-
-  function removeVacation(id) {
-    if (!confirm("¿Seguro que quieres eliminar este período?")) {
-      return;
-    }
-
-    sendAction({
-      action: "delete",
-      id: id,
-      user: "Empleador"
-    });
-  }
-
-  // ------------------------------------------------
-  // MODIFICAR DÍAS ADQUIRIDOS
-  // ------------------------------------------------
-
-  function updateAcquired() {
-    const value = Number(
-      document.getElementById("newAcquired").value
-    );
-
-    if (!Number.isFinite(value) || value < 0 || value > 1000) {
-      showStatus("Introduce un número de días válido.", true);
-      return;
-    }
-
-    sendAction({
-      action: "acquired",
-      value: value,
-      user: "Empleador"
-    });
-  }
-
-  // ------------------------------------------------
-  // MENSAJES
-  // ------------------------------------------------
-
-  function showStatus(message, error) {
-    const element = document.getElementById("status");
-    element.textContent = message;
-    element.className = "status " + (error ? "error" : "success");
-  }
-
-  // Carga inicial y actualización automática cada 30 segundos
-  loadData();
-  setInterval(loadData, 30000);
-
+const API_URL="https://script.google.com/macros/s/AKfycbzM90XJfE_1BfzdyJohgvzHWLFSe1GCJRhYK7vRvt3ltfxbJ9_karw_BnBSSL5AQGa1/exec";
+let currentData=null,adminPassword=null,pendingAction=false,activeFrame=null;
+function bi(es,fr){return es+"\\n"+fr}
+function showStatus(es,fr,error=false){const el=document.getElementById("status");el.textContent=bi(es,fr);el.className="status "+(error?"error":"success")}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function formatDate(v){if(!v)return "—";const p=String(v).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:escapeHtml(v)}
+function loadData(){
+ const cb="vacacionesCallback_"+Date.now()+"_"+Math.floor(Math.random()*1e6),s=document.createElement("script");
+ const timeout=setTimeout(()=>{cleanup();showStatus("No se pudo cargar la información.","Impossible de charger les informations.",true);document.getElementById("lastUpdate").textContent=bi("No se pudo actualizar.","Impossible d’actualiser.");},15000);
+ function cleanup(){clearTimeout(timeout);delete window[cb];s.remove()}
+ window[cb]=d=>{cleanup();currentData=d;renderData()};
+ s.onerror=()=>{cleanup();showStatus("Error de conexión con el servidor.","Erreur de connexion au serveur.",true)};
+ s.src=API_URL+"?callback="+encodeURIComponent(cb)+"&t="+Date.now();document.body.appendChild(s);
+}
+function renderData(){
+ if(!currentData)return;const d=currentData,v=d.vacations||[],h=d.history||[];
+ document.getElementById("acquired").textContent=Number(d.acquired||0).toLocaleString("fr-FR");
+ document.getElementById("taken").textContent=Number(d.taken||0).toLocaleString("fr-FR");
+ document.getElementById("balance").textContent=Number(d.balance||0).toLocaleString("fr-FR");
+ document.getElementById("lastUpdate").textContent=bi("Última actualización: "+new Date().toLocaleString("es-ES"),"Dernière mise à jour : "+new Date().toLocaleString("fr-FR"));
+ const months=d.monthly||[];document.getElementById("monthly").innerHTML=months.length?
+ `<div class="month-row head"><span>Mes<span class="fr">Mois</span></span><span>Adquiridos<span class="fr">Acquis</span></span><span>Disfrutados<span class="fr">Pris</span></span><span>Saldo<span class="fr">Solde</span></span></div>`+
+ months.map(m=>`<div class="month-row"><span>${escapeHtml(m.label)}<span class="fr">${escapeHtml(m.labelFr)}</span></span><span>${Number(m.acquired).toLocaleString("fr-FR")}</span><span>${Number(m.taken).toLocaleString("fr-FR")}</span><span class="${m.balance<0?"negative":"positive"}">${Number(m.balance).toLocaleString("fr-FR")}</span></div>`).join("")+
+ `<p class="muted" style="margin-top:10px">Saldo acumulado al final de cada mes.<span class="fr">Solde cumulé à la fin de chaque mois.</span></p>`:
+ `<p class="muted">Todavía no hay datos mensuales.<span class="fr">Aucune donnée mensuelle pour le moment.</span></p>`;
+ const sorted=[...v].sort((a,b)=>a.start.localeCompare(b.start));
+ document.getElementById("vacations").innerHTML=sorted.length?sorted.map(x=>`<div class="item"><div class="item-title">${formatDate(x.start)} – ${formatDate(x.end)}</div><div>${escapeHtml(x.days)} días<span class="fr">jours</span></div>${x.notes?`<div class="muted">${escapeHtml(x.notes)}</div>`:""}<div class="muted">Registrado por: ${escapeHtml(x.user)}<span class="fr">Saisi par : ${escapeHtml(x.user)}</span></div></div>`).join(""):`<p class="muted">Todavía no hay períodos registrados.<span class="fr">Aucune période enregistrée pour le moment.</span></p>`;
+ document.getElementById("history").innerHTML=h.length?h.map(x=>`<div class="item"><strong>${escapeHtml(x.action)}</strong><div class="muted">${escapeHtml(x.date)}</div><div class="muted">Usuario: ${escapeHtml(x.user)}<span class="fr">Utilisateur : ${escapeHtml(x.user)}</span></div>${x.oldValue?`<div class="muted">Antes / Avant : ${escapeHtml(x.oldValue)}</div>`:""}${x.newValue?`<div class="muted">Después / Après : ${escapeHtml(x.newValue)}</div>`:""}</div>`).join(""):`<p class="muted">Todavía no hay modificaciones.<span class="fr">Aucune modification pour le moment.</span></p>`;
+ renderDeleteList();
+}
+function renderDeleteList(){
+ const c=document.getElementById("deleteList"),v=currentData?.vacations||[];
+ c.innerHTML=v.length?v.map(x=>`<div class="item"><div class="item-title">${formatDate(x.start)} – ${formatDate(x.end)} (${x.days})</div><button class="button danger" type="button" data-id="${escapeHtml(x.id)}">Eliminar<span class="fr" style="color:#fff">Supprimer</span></button></div>`).join(""):`<p class="muted">No hay períodos que eliminar.<span class="fr">Aucune période à supprimer.</span></p>`;
+ c.querySelectorAll("button[data-id]").forEach(b=>b.addEventListener("click",()=>removeVacation(b.dataset.id)));
+}
+function toggleAdmin(){
+ if(adminPassword){logoutAdmin();return}
+ const p=prompt("Contraseña de administrador / Mot de passe administrateur :");if(p===null||!p)return;
+ adminPassword=p;
+ sendAction({action:"auth"},(ok,result)=>{if(ok){document.getElementById("adminPanel").classList.add("visible");document.getElementById("adminButton").textContent="Cerrar el acceso / Fermer l’accès";showStatus("Modo administrador activado.","Mode administrateur activé.");}else{adminPassword=null;showStatus(result||"Contraseña incorrecta.","Mot de passe incorrect.",true)}});
+}
+function logoutAdmin(){adminPassword=null;document.getElementById("adminPanel").classList.remove("visible");document.getElementById("adminButton").textContent="Acceso del administrador / Accès administrateur";showStatus("Sesión cerrada.","Session fermée.");}
+function sendAction(payload,callback){
+ if(!adminPassword){showStatus("Acceso de administrador necesario.","Accès administrateur nécessaire.",true);return}
+ if(pendingAction)return;pendingAction=true;showStatus("Guardando los cambios...","Enregistrement des modifications...");
+ payload.password=adminPassword;
+ const iframe=document.createElement("iframe"),name="vacaciones_frame_"+Date.now();iframe.name=name;iframe.style.display="none";
+ const form=document.createElement("form");form.method="POST";form.action=API_URL;form.target=name;form.style.display="none";
+ const input=document.createElement("input");input.type="hidden";input.name="payload";input.value=JSON.stringify(payload);form.appendChild(input);
+ document.body.append(iframe,form);activeFrame=iframe;let finished=false;
+ const timeout=setTimeout(()=>finish({ok:false,message:"No se recibió respuesta del servidor. Comprueba los datos antes de repetir la operación. / Le serveur n’a pas répondu. Vérifie les données avant de recommencer."}),25000);
+ function cleanup(){clearTimeout(timeout);window.removeEventListener("message",onMessage);form.remove();iframe.remove();activeFrame=null}
+ function finish(result){if(finished)return;finished=true;pendingAction=false;cleanup();if(callback){callback(!!result.ok,result.message);return}if(result.ok){showStatus(result.message||"Cambios guardados.","Modifications enregistrées.");document.getElementById("vacationForm").reset();loadData()}else{showStatus(result.message||"No se pudo guardar.","Enregistrement impossible.",true)}}
+ function onMessage(e){if(!activeFrame||e.source!==activeFrame.contentWindow||!e.data||e.data.type!=="vacaciones-result")return;finish(e.data.result||{ok:false})}
+ window.addEventListener("message",onMessage);form.submit();
+}
+document.getElementById("vacationForm").addEventListener("submit",e=>{
+ e.preventDefault();const start=document.getElementById("start").value,end=document.getElementById("end").value,notes=document.getElementById("notes").value;
+ if(!start||!end||end<start){showStatus("Comprueba las fechas seleccionadas.","Vérifie les dates choisies.",true);return}
+ sendAction({action:"save",data:{start,end,notes,user:"Empleador"}});
+});
+function removeVacation(id){if(!confirm("¿Eliminar este período? / Supprimer cette période ?"))return;sendAction({action:"delete",id,user:"Empleador"})}
+loadData();setInterval(loadData,30000);
 </script>
-
-</body>
-</html>
+</body></html>
