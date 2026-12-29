@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mis vacaciones</title>
+
+  <!-- Evitar la indexación en buscadores -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6f3;
+      color: #30382f;
+    }
+
+    header {
+      background: #647d68;
+      color: white;
+      padding: 38px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 500;
+    }
+
+    header p {
+      margin: 10px 0 0;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.04);
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 600;
+      margin-top: 0;
+      color: #526d57;
+    }
+
+    .info {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #eeeeea;
+      gap: 15px;
+    }
+
+    .info:last-child {
+      border-bottom: none;
+    }
+
+    .info span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .button {
+      display: block;
+      text-align: center;
+      background: #647d68;
+      color: white;
+      padding: 17px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 20px;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: #4c6551;
+    }
+
+    .notice {
+      background: #f1f5ef;
+      border-radius: 9px;
+      padding: 15px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      color: #92978f;
+      font-size: 12px;
+      padding: 25px;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 25px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌿 Mis vacaciones</h1>
+  <p>Seguimiento compartido de las vacaciones</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Información del contrato</h2>
+
+    <div class="info">
+      <span>Fecha de inicio</span>
+      <span>01/09/2026</span>
+    </div>
+
+    <div class="info">
+      <span>Tipo de mensualización</span>
+      <span>52 semanas</span>
+    </div>
+
+    <div class="info">
+      <span>Lunes</span>
+      <span>14:00 – 19:00</span>
+    </div>
+
+    <div class="info">
+      <span>Martes</span>
+      <span>14:00 – 19:00</span>
+    </div>
+
+    <div class="info">
+      <span>Miércoles</span>
+      <span>08:30 – 18:30</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Gestión de vacaciones</h2>
+
+    <p>
+      Aquí podemos consultar y actualizar conjuntamente
+      los períodos de vacaciones.
+    </p>
+
+    <div class="notice">
+      Los cambios realizados en el documento compartido
+      quedan guardados automáticamente.
+      Ambos usuarios pueden consultar las últimas
+      modificaciones.
+    </div>
+
+    <a
+      class="button"
+      href="https://docs.google.com/spreadsheets/d/1MI1qjWsNoo5HYKnuOtvhgE904Nw9iuZHnN_r9fX39C8/edit?gid=1028252150#gid=1028252150"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      📅 Abrir el calendario de vacaciones
+    </a>
+  </section>
+
+  <section class="card">
+    <h2>¿Cómo funciona?</h2>
+
+    <p>1. Abre el calendario compartido.</p>
+    <p>2. Añade o modifica los períodos de vacaciones.</p>
+    <p>3. Los cambios se guardan automáticamente.</p>
+    <p>4. Ambos podéis consultar el historial de modificaciones.</p>
+  </section>
+
+</main>
+
+<footer>
+  Espacio privado de seguimiento de vacaciones · 2026–2027
+</footer>
+
+</body>
+</html>
